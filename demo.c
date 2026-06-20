@@ -7,7 +7,6 @@
  *
  * Запуск:
  *   ./demo
- *   ./demo --imya Ivan --god 2003
  */
 
 #include <gtk/gtk.h>
@@ -21,13 +20,11 @@
 #include <stdarg.h>
 #include <errno.h>
 
-/* ===== argc/argv программы (сохраняем при старте) ===== */
+/* аргументы запуска программы, сохраняем при старте, чтобы видеть их на вкладке 5 */
 static int    g_argc;
 static char **g_argv;
 
-/* ============================================================
- * Общие маленькие помощники для текстовых полей (логов)
- * ============================================================ */
+/* дальше — мелкие помощники для текстовых полей (логов) */
 
 static void buf_clear(GtkTextBuffer *buf) {
     gtk_text_buffer_set_text(buf, "", -1);
@@ -94,9 +91,7 @@ static GtkWidget *novaya_vkladka_log(const char *opisanie, GtkTextBuffer **out_b
 }
 
 
-/* ============================================================
- * ВКЛАДКА 1 — Файловые операции (fopen / fprintf / fseek / fclose)
- * ============================================================ */
+/* вкладка 1 — файловые операции: fopen / fprintf / fseek / fclose */
 
 static const char *PUT_FAJLA1 = "/tmp/demo_fajl.txt";
 static GtkEntry      *entry_tekst1;
@@ -244,9 +239,7 @@ static GtkWidget *sozdat_vkladku1(void) {
 }
 
 
-/* ============================================================
- * ВКЛАДКА 2 — Файловый дескриптор (open / write / dup / read / close)
- * ============================================================ */
+/* вкладка 2 — файловый дескриптор: open / write / dup / read / close */
 
 static const char *PUT_FAJLA2 = "/tmp/demo_desk.txt";
 static GtkEntry      *entry_tekst2;
@@ -363,9 +356,7 @@ static GtkWidget *sozdat_vkladku2(void) {
 }
 
 
-/* ============================================================
- * ВКЛАДКА 3 — Рекурсия (факториал + обход каталогов)
- * ============================================================ */
+/* вкладка 3 — рекурсия: факториал и обход каталогов */
 
 static GtkSpinButton *spin_n3;
 static GtkSpinButton *spin_glubina3;
@@ -499,9 +490,7 @@ static GtkWidget *sozdat_vkladku3(void) {
 }
 
 
-/* ============================================================
- * ВКЛАДКА 4 — Каталоги (opendir / readdir / closedir / mkdir)
- * ============================================================ */
+/* вкладка 4 — каталоги: opendir / readdir / closedir / mkdir */
 
 static const char *PUT_KATALOGA4 = "/tmp/demo_katalog";
 static GtkEntry      *entry_imya4;
@@ -609,9 +598,7 @@ static GtkWidget *sozdat_vkladku4(void) {
 }
 
 
-/* ============================================================
- * ВКЛАДКА 5 — Вариадические функции + аргументы командной строки
- * ============================================================ */
+/* вкладка 5 — вариадические функции и аргументы командной строки */
 
 static GtkSpinButton *spin_n1_5, *spin_n2_5, *spin_n3_5;
 static GtkEntry       *entry_param5;
@@ -762,9 +749,7 @@ static GtkWidget *sozdat_vkladku5(void) {
 }
 
 
-/* ============================================================
- * Главное окно: вкладки (GtkNotebook)
- * ============================================================ */
+/* главное окно: собираем все вкладки в GtkNotebook */
 
 static void sozdat_okno(GtkApplication *app, gpointer d) {
     (void)d;
